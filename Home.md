@@ -47,6 +47,7 @@ git checkout -b <branch-name>
     msg: 'Please define the following variables: aci_hostname, aci_username and aci_password.'
   when: aci_hostname is not defined or aci_username is not defined or aci_password is not defined
 
+# GET Credentials from the inventory
 - name: Set vars
    set_fact: 
    aci_info: &aci_info
