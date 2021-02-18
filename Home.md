@@ -1,5 +1,5 @@
-[![GitHub aci issues](https://img.shields.io/github/issues/ansible/ansible/aci.svg?label=issues)](https://github.com/CiscoDevNet/ansible-aci/issues?q=open)
-[![GitHub aci PRs](https://img.shields.io/github/issues-pr/ansible/ansible/aci.svg?label=pull+requests)](https://github.com/CiscoDevNet/ansible-aci/pulls?q=is:open+is:pr+label:aci)
+[![GitHub aci issues](https://img.shields.io/github/issues/ansible/ansible/aci.svg?label=issues)](https://github.com/CiscoDevNet/ansible-aci/issues)
+[![GitHub aci PRs](https://img.shields.io/github/issues-pr/ansible/ansible/aci.svg?label=pull+requests)](https://github.com/CiscoDevNet/ansible-aci/pulls)
 [![ACI pinboard](https://img.shields.io/github/issues/detail/last-update/ansible/community/440.svg?label=pinboard+update)](https://github.com/ansible/community/issues/440)
 
 # Ansible modules for managing Cisco ACI fabrics
