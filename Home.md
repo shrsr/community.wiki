@@ -8,7 +8,7 @@
 - ACI HTTP plugin is currently in testing phase. This plugin provides the HTTP API transport methods needed to initiate a connection to the ACI controller, send API requests and process the response from the controller.
 
 ## Developing ACI Modules in Ansible for beginners:
-## Creating an ACI module:
+### Creating an ACI module:
 1. Go to: https://github.com/CiscoDevNet/ansible-aci
 2. Fork CiscoDevnet’s **ansible-aci** repo. 
    How to fork a repo: https://docs.github.com/en/github/getting-started-with-github/fork-a-repo
@@ -26,7 +26,7 @@ git checkout -b <branch-name>
 7. Name the module: `aci_<aci-module-name>.py`
 8. Once the module has been created, it’s time for testing 
 
-## Creating a test file for the ACI module:
+### Creating a test file for the ACI module:
 1. Go to **ansible-aci -> tests -> intergartion -> targets**
 2. Create a folder having the same name as the module of the format: `aci_<aci-module-name>`
 3. Create a folder: **tasks**, inside `aci_<aci-module-name>`
@@ -154,7 +154,7 @@ git checkout -b <branch-name>
     - remove_l2out.previous.0.l2extOut.attributes.name == "ansible_l2out"
 ```
 
-## Run the test:
+### Run the test:
 1. Go to **ansible-aci -> tests -> intergartion -> inventory.networking** and update the file
    ### Example-
 ```
@@ -176,7 +176,7 @@ git checkout -b <branch-name>
 ```
 
 
-## Commit and Push the code to your forked repo:
+### Commit and Push the code to your forked repo:
 The following git commands are for your reference-
 ```
          git status
@@ -187,7 +187,7 @@ The following git commands are for your reference-
  	 git push origin <branch-name>
 ```
 
-## Make a pull request from your forked repo to the original repo.
+### Make a pull request from your forked repo to the original repo.
 
 
 ## Existing Modules
