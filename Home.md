@@ -1,4 +1,4 @@
-[![GitHub aci issues](https://img.shields.io/github/issues/ansible/ansible/aci.svg?label=issues)](https://github.com/CiscoDevNet/ansible-aci/issues?q=is:issue+is:open+open_issues_count)
+[![GitHub aci issues](https://img.shields.io/github/issues/ansible/ansible/aci.svg?label=issues)](https://github.com/CiscoDevNet/ansible-aci/issues?q=state:open)
 [![GitHub aci PRs](https://img.shields.io/github/issues-pr/ansible/ansible/aci.svg?label=pull+requests)](https://github.com/CiscoDevNet/ansible-aci/pulls?q=is:open+is:pr+label:aci)
 [![ACI pinboard](https://img.shields.io/github/issues/detail/last-update/ansible/community/440.svg?label=pinboard+update)](https://github.com/ansible/community/issues/440)
 
