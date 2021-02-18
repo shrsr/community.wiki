@@ -33,10 +33,9 @@
 or as a [Member (discuss issues/roadmap)](https://github.com/ansible/community/wiki/Roles#member).*
 
 # Developing ACI Modules in Ansible for beginners:
- 
 ## Creating an ACI module:
 1. Go to: https://github.com/CiscoDevNet/ansible-aci
-2. Fork CiscoDevnet’s ansible-aci repo
+2. Fork CiscoDevnet’s **ansible-aci** repo. 
    How to fork a repo: https://docs.github.com/en/github/getting-started-with-github/fork-a-repo
 3. Clone the forked repo by going to terminal and enter: 
 ```
@@ -47,19 +46,20 @@ git clone https://github.com/CiscoDevNet/ansible-aci.git
 git master
 git checkout -b <branch-name> 
 ```
-5. Go to ansible-aci -> plugins -> modules
+5. Go to **ansible-aci -> plugins -> modules**
 6. To create a module, please refer ACI Module Structure Section in https://docs.ansible.com/ansible/devel/dev_guide/developing_modules_general_aci.html
-7. Name the module: aci_<aci-module-name>.py
+7. Name the module: `aci_<aci-module-name>.py`
 8. Once the module has been created, it’s time for testing 
 
 Creating a test file for the ACI module:
-1. Go to ansible-aci -> tests -> intergartion -> targets
-2. Create a folder having the same name as the module of the format: aci_<aci-module-name>
-3. Create a folder: tasks, inside aci_<aci-module-name>
-4. Create a yml file: main.yml
-5. The main.yml will serve as the test file for the new module. It should have all the tasks that comprises all functions in the new module. Example is provided below for reference.
+1. Go to **ansible-aci -> tests -> intergartion -> targets**
+2. Create a folder having the same name as the module of the format: `aci_<aci-module-name>`
+3. Create a folder: **tasks**, inside `aci_<aci-module-name>`
+4. Create a yml file: **main.yml**
+5. The **main.yml** will serve as the test file for the new module. It should have all the tasks that comprises all functions in the new module. Example is provided below for reference.
    
-Example- The following test file verifies the Layer2 Out configuration on ACI module. 
+### Example- 
+### The following test file verifies the Layer2 Out configuration on ACI module. 
 
 ```
 # Test code for the ACI modules
@@ -179,14 +179,18 @@ Example- The following test file verifies the Layer2 Out configuration on ACI 
     - remove_l2out.previous.0.l2extOut.attributes.name == "ansible_l2out"
 ```
 
-Run the test:
-1. Go to ansible-aci -> tests -> intergartion -> inventory.networking and update the file. 
-       Example-
-      	 [aci]
-	 <apic-label-name> ansible_host=<apic-host> ansible_connection=local aci_hostname=<apic-host> aci_username=<apic-			 username>aci_password= <apic-password>
+## Run the test:
+1. Go to **ansible-aci -> tests -> intergartion -> inventory.networking** and update the file
+   Example-
+```
+    [aci]
+    <apic-label-name> ansible_host=<apic-host> ansible_connection=local aci_hostname=<apic-host> aci_username=<apic-			 
+    username>aci_password= <apic-password>
+```
 
-2. Go to: ansible-aci on terminal and test the new module using the following commands:
-	ansible-galaxy collection build --force
+2. Go to **ansible-aci** on terminal and test the new module using the following commands:
+```
+        ansible-galaxy collection build --force
 	ansible-galaxy collection install cisco-aci-* --force
 	cd ~/.ansible/collections/ansible_collections/cisco/aci
 	ansible-test sanity --docker --color --truncate 0 -v --coverage
@@ -194,17 +198,19 @@ Run the test:
 	ansible-test coverage report
 	ansible-test coverage html
 	open ~/.ansible/collections/ansible_collections/cisco/aci/tests/output/reports/coverage/index.html
+```
 
 
-Commit and Push the code to your forked repo:
-	The following git commands are for your reference-
-	1. git status
-	2. git add <new-files>
-	3. git commit -m <commit message>
-	4. git fetch upstream master
-	5. git rebase upstream/master
-	6. git push origin <branch-name>
-
+## Commit and Push the code to your forked repo:
+The following git commands are for your reference-
+```
+         git status
+ 	 git add <new-files>
+ 	 git commit -m <commit message>
+ 	 git fetch upstream master
+ 	 git rebase upstream/master
+ 	 git push origin <branch-name>
+```
 Make a pull request from your forked repo to the original repo.
 
 ## Existing Modules
@@ -352,75 +358,3 @@ Make a pull request from your forked repo to the original repo.
 * mso_tenant
 * mso_user
 * mso_version 
-
-## Action plan
-
-### Ideas
-- Cloud APIC support
-- An aci_rest action plugin for templating ACI payload -- @rost-d
-- Document aci_rest payload limit
-- Persistent connection plugin for ACI and MSO
-  [#36100](https://github.com/ansible/ansible/pull/36100)
-  - Hostname could be a list of APICs so playbooks still work if one is down or in maintenance
-    [proposals#97](https://github.com/ansible/proposals/issues/97)
-  - Centralize connection information (credentials, proxy, settings) ?
-  - Handle HTTP errors more gracefully
-  - Write platform_aci documentation
-- **Provide an implementation for "squashing" (aggregating data)**
-  [proposals#71](https://github.com/ansible/proposals/issues/71)
-  - This would speed up runs with thousands of items using a single module task
-  - It would make use of the existing looping syntax, and requires core support
-- **Provide an implementation for "pure" state**
-  [proposals#71](https://github.com/ansible/proposals/issues/71)
-  - This would make it possible to define all existing entries, rather than adding/removing items
-  - Required for real declarative use of Ansible
-- **Run ACI integration tests through [Distributed CI](https://github.com/ansible/dci-partner-ansible)** -- @devarshishah3 @nilloBE
-  - Testing multiple Ansible version and ACI versions
-  - This is required if we want the modules to be tested automatically on every change
-  - This is mandatory to guarantee quality (fit-for-purpose)
-- Look into ACI notification handlers
-  - **aci_wait_for** -- A generic module for waiting for some event to happen (e.g. fully-fit)
-- Update aci-model role using ACI modules
-- Upstream aci_listify as a generic Jinja plugin
-- **Discuss on how we want to provide facts to users**
-  - Make a list of all operational tasks and what facts are required
-  - Integrate standard facts into ACI `gather_facts`
-  - Add specialized facts module(s) (related to ACI, APIC, etc.)
-    - Can we structure facts so it matches ACI object model ?
-    - Can we feed this back into ACI as well ?
-    - **Feedback welcome from operational teams !!**
-- [New ACI modules](https://github.com/ansible/ansible/pulls?q=is:open+is:pr+label:aci+label:new_module):
-  - aci_bd_dhcp_label/aci_bd_dhcp_association -- @sig9org
-    [#32571](https://github.com/ansible/ansible/pull/32571)
-- New ACI Multi-Site modules
-  - mso_role_permission
-  - mso_schema_service_graph (@devarshishah3)
-  - mso_schema_preferred_group (@devarshishah3)
-  - mso_self_signed_cert (@devarshishah3)
-  - mso_log_streaming (@devarshishah3)
-  - mso_aaa_ldap (@devarshishah3)
-  - mso_schema_site_anp_epg_selector
-  - mso_schema_site_anp_epg_selector_expression
-  - mso_schema_site_anp_epg_usegattr ??
-  - mso_schema_site_externalepg
-  - mso_schema_site_externalepg_subnet
-  - mso_schema_site_intersitel3out
-  - mso_schema_template_anp_epg_selector
-  - mso_schema_template_anp_epg_selector_expression
-  - mso_schema_template_anp_epg_usegattr ??
-  - mso_schema_template_contract_filter_directive
-  - mso_schema_template_externalepg_subnet
-  - mso_schema_template_vrf_contract (incl. consumer and provider)
-  - mso_tenant_site
-  - mso_tenant_user
-  - mso_user_role
-
-## Caveats
-### ACI Multi-Site
-- PATCH API has some deficiencies requiring edits/deletes to be referenced by index, this can cause corruption on concurrent access
-- Undeploy schema template reports "Successfully deployed"
-- Filter entry names with spaces cause APIC issues
-- Creating schema's without a template is not possible,
-  so we cannot create a msc_schema and msc_schema_template module
-- Lookup plugins would be nice, but connection parameters are a problem
-- There is an issue when using the same template name on different schemas/tenants
