@@ -31,7 +31,7 @@ git remote add upstream https://github.com/CiscoDevNet/ansible-aci.git
 1. Go to **ansible-aci -> tests -> intergartion -> targets**
 2. Create a folder having the same name as the module of the format: `aci_<aci-module-name>`
 3. Create a folder: **tasks**, inside `aci_<aci-module-name>`
-4. Create a yml file: **main.yml**
+4. Create a yml file: **main.yml** inside **tasks**
 5. The **main.yml** will serve as the test file for the new module. It should have all the tasks that comprises all functions in the new module. Example is provided below for reference.
    
 ### Example- 
