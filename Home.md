@@ -336,8 +336,8 @@ The following git commands are for your reference-
 * mso_user
 * mso_version 
 
-**Note**
-Functionality missing from the existing modules can be implemented using the idempotent **[aci_rest]
+**Note:**
+Functionality missing from the existing modules can be implemented using the idempotent **[aci_rest]**
 
 ## Documents
 - End-user documentation in the [Cisco ACI User Guide](https://docs.ansible.com/ansible/devel/scenario_guides/guide_aci.html)
