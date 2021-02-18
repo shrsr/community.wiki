@@ -5,13 +5,11 @@
 # Ansible modules for managing Cisco ACI fabrics
 
 ## News
-- **A total of [95 ACI and ACI Multi-Site modules](https://docs.ansible.com/ansible/2.8/modules/list_of_network_modules.html#aci) ship with Ansible v2.8 !**
-- We have [an ACI pinboard](https://github.com/ansible/community/issues/440), subscribe to it to stay informed!
 - End-user documentation in the [Cisco ACI User Guide](https://docs.ansible.com/ansible/devel/scenario_guides/guide_aci.html)
 - Develop your own ACI modules using the [Cisco ACI Development Guide](https://docs.ansible.com/ansible/devel/dev_guide/developing_modules_general_aci.html)
 - New ideas and brainstorming goes in the [community plan](https://github.com/ansible/community/wiki/Network%3A-ACI-Community-plan)
 
-**HINT:** Functionality missing from the existing modules can be implemented using the idempotent **[aci_rest](http://docs.ansible.com/ansible/devel/modules/aci_rest_module.html)** module. And if you feel up to it, we made it quite easy to [create and contribute your own dedicated ACI modules](https://docs.ansible.com/ansible/devel/dev_guide/developing_modules_general_aci.html). Challenge accepted ?
+**Note:** Functionality missing from the existing modules can be implemented using the idempotent **[aci_rest](http://docs.ansible.com/ansible/devel/modules/aci_rest_module.html)** module. And if you feel up to it, we made it quite easy to [create and contribute your own dedicated ACI modules](https://docs.ansible.com/ansible/devel/dev_guide/developing_modules_general_aci.html). Challenge accepted ?
 
 ## Community
 | Name               | GitHub (/ IRC)                                    | Role     | Affiliation   |
