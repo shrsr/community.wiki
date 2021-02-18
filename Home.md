@@ -181,7 +181,7 @@ Creating a test file for the ACI module:
 
 ## Run the test:
 1. Go to **ansible-aci -> tests -> intergartion -> inventory.networking** and update the file
-   Example-
+   ### Example-
 ```
     [aci]
     <apic-label-name> ansible_host=<apic-host> ansible_connection=local aci_hostname=<apic-host> aci_username=<apic-			 
@@ -211,7 +211,9 @@ The following git commands are for your reference-
  	 git rebase upstream/master
  	 git push origin <branch-name>
 ```
-Make a pull request from your forked repo to the original repo.
+
+## Make a pull request from your forked repo to the original repo.
+
 
 ## Existing Modules
 
