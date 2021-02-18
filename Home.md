@@ -4,33 +4,13 @@
 
 # Ansible modules for managing Cisco ACI fabrics
 
-## News
+## Updates
+- ACI HTTP plugin is currently in testing phase. This plugin provides the HTTP API transport methods needed to initiate a connection to the ACI controller, send API requests and process the response from the controller.
 - End-user documentation in the [Cisco ACI User Guide](https://docs.ansible.com/ansible/devel/scenario_guides/guide_aci.html)
 - Develop your own ACI modules using the [Cisco ACI Development Guide](https://docs.ansible.com/ansible/devel/dev_guide/developing_modules_general_aci.html)
 - New ideas and brainstorming goes in the [community plan](https://github.com/ansible/community/wiki/Network%3A-ACI-Community-plan)
 
 **Note:** Functionality missing from the existing modules can be implemented using the idempotent **[aci_rest](http://docs.ansible.com/ansible/devel/modules/aci_rest_module.html)** module. And if you feel up to it, we made it quite easy to [create and contribute your own dedicated ACI modules](https://docs.ansible.com/ansible/devel/dev_guide/developing_modules_general_aci.html). Challenge accepted ?
-
-## Community
-| Name               | GitHub (/ IRC)                                    | Role     | Affiliation   |
-|:-------------------|:--------------------------------------------------|:---------|:--------------|
-| Jacob McGill       | [jmcgill298](https://github.com/jmcgill298)       | Reviewer | NetworkToCode |
-| Ramses Smeyers     | [rsmeyers](https://github.com/rsmeyers)           | Reviewer | Cisco         |
-| Simon Metzger      | [smnmtzgr](https://github.com/smnmtzgr)           | Reviewer | dmTECH GmbH   |
-| Mike Torelli       | [mtorelli](https://github.com/mtorelli)           | Reviewer | NetApp        |
-| Devarshi Shah      | [devarshishah3](https://github.com/devarshishah3) | Reviewer | Cisco         |
-| Derrick Johnson    | [derricktj](https://github.com/derricktj)         | Reviewer |               |
-| Thomas Renzy       | [trenzy](https://github.com/trenzy)               | Reviewer | Cisco         |
-| Apoorva Gururaja   | [aciguru](https://github.com/aciguru)             | Reviewer | Cisco         |
-| Bruno Calogero     | [brunocalogero](https://github.com/brunocalogero) | Member   |               |
-| Swetha Chunduri    | [schunduri](https://github.com/schunduri)         | Member   | Cisco         |
-| Kamlesh Koladiya   | [koladiya](https://github.com/koladiya)           | Member   | Automation    |
-| Fabrizio Dall'ara  | [fadallar](https://github.com/fadallar)           | Member   | Cisco         |
-| Matt Pearson       | [warriorsoul15](https://github.com/warriorsoul15) | Member   |               |
-| Shreyas Srish      | [shrsr](https://github.com/shrsr)                 | Member   | Cisco         |
-
-*Add yourself to this list as a [Reviewer (help review PRs)](https://github.com/ansible/community/wiki/Roles#reviewer)
-or as a [Member (discuss issues/roadmap)](https://github.com/ansible/community/wiki/Roles#member).*
 
 # Developing ACI Modules in Ansible for beginners:
 ## Creating an ACI module:
@@ -360,3 +340,24 @@ The following git commands are for your reference-
 * mso_tenant
 * mso_user
 * mso_version 
+
+## Community
+| Name               | GitHub (/ IRC)                                    | Role     | Affiliation   |
+|:-------------------|:--------------------------------------------------|:---------|:--------------|
+| Jacob McGill       | [jmcgill298](https://github.com/jmcgill298)       | Reviewer | NetworkToCode |
+| Ramses Smeyers     | [rsmeyers](https://github.com/rsmeyers)           | Reviewer | Cisco         |
+| Simon Metzger      | [smnmtzgr](https://github.com/smnmtzgr)           | Reviewer | dmTECH GmbH   |
+| Mike Torelli       | [mtorelli](https://github.com/mtorelli)           | Reviewer | NetApp        |
+| Devarshi Shah      | [devarshishah3](https://github.com/devarshishah3) | Reviewer | Cisco         |
+| Derrick Johnson    | [derricktj](https://github.com/derricktj)         | Reviewer |               |
+| Thomas Renzy       | [trenzy](https://github.com/trenzy)               | Reviewer | Cisco         |
+| Apoorva Gururaja   | [aciguru](https://github.com/aciguru)             | Reviewer | Cisco         |
+| Bruno Calogero     | [brunocalogero](https://github.com/brunocalogero) | Member   |               |
+| Swetha Chunduri    | [schunduri](https://github.com/schunduri)         | Member   | Cisco         |
+| Kamlesh Koladiya   | [koladiya](https://github.com/koladiya)           | Member   | Automation    |
+| Fabrizio Dall'ara  | [fadallar](https://github.com/fadallar)           | Member   | Cisco         |
+| Matt Pearson       | [warriorsoul15](https://github.com/warriorsoul15) | Member   |               |
+| Shreyas Srish      | [shrsr](https://github.com/shrsr)                 | Member   | Cisco         |
+
+*Add yourself to this list as a [Reviewer (help review PRs)](https://github.com/ansible/community/wiki/Roles#reviewer)
+or as a [Member (discuss issues/roadmap)](https://github.com/ansible/community/wiki/Roles#member).*
