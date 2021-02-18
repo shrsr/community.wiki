@@ -7,7 +7,7 @@
 ## Updates
 - ACI HTTP plugin is currently in testing phase. This plugin provides the HTTP API transport methods needed to initiate a connection to the ACI controller, send API requests and process the response from the controller.
 
-# Developing ACI Modules in Ansible for beginners:
+## Developing ACI Modules in Ansible for beginners:
 ## Creating an ACI module:
 1. Go to: https://github.com/CiscoDevNet/ansible-aci
 2. Fork CiscoDevnet’s **ansible-aci** repo. 
