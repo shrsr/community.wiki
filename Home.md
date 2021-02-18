@@ -16,10 +16,11 @@
 ```
 git clone https://github.com/CiscoDevNet/ansible-aci.git
 ```
-4. Create a branch from your master by using the following commands on the terminal:
+4. Create a branch from your master by using the following commands on the terminal and add the main repo as _upstream_:
 ```
 git master
 git checkout -b <branch-name> 
+git remote add upstream https://github.com/CiscoDevNet/ansible-aci.git
 ```
 5. Go to **ansible-aci -> plugins -> modules**
 6. To create a module, please refer ACI Module Structure Section in https://docs.ansible.com/ansible/devel/dev_guide/developing_modules_general_aci.html
